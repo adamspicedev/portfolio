@@ -1,10 +1,5 @@
 {
-  "scope": [
-    "/",
-    "/projects/$projectId",
-    "/blog",
-    "/blog/$slug"
-  ],
+  "scope": ["/", "/projects/$projectId", "/blog", "/blog/$slug"],
   "design": "DESIGN.md:3",
   "audience": "PRODUCT.md:11",
   "material": [
@@ -13,11 +8,6 @@
     "portrait",
     "Dragon 32"
   ],
-  "preserved": [
-    "editorial content",
-    "published URLs",
-    "analytics",
-    "CMS"
-  ],
+  "preserved": ["editorial content", "published URLs", "analytics", "CMS"],
   "introduced": "Exhibition masthead, project register and illustrated writing index"
 }
