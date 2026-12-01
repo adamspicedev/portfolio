@@ -1,15 +1,18 @@
+import '../writing.css'
 import { track } from '../lib/analytics'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Terminal } from 'lucide-react'
+import { Terminal } from 'lucide-react'
 import { usePostHog } from 'posthog-js/react'
 import { formatStoryDate, type StorySummary } from '../lib/story-schema'
 
 export function StoryCard({
   story,
   placement,
+  priority = false,
 }: {
   story: StorySummary
   placement: 'home' | 'blog'
+  priority?: boolean
 }) {
   const posthog = usePostHog()
   const Heading = placement === 'blog' ? 'h2' : 'h3'
@@ -17,7 +20,7 @@ export function StoryCard({
     <Link
       to="/blog/$slug"
       params={{ slug: story.slug }}
-      className="story-card group"
+      className={`story-card story-entry story-entry-${placement} group`}
       onClick={() =>
         track(posthog, 'story_opened', { story_slug: story.slug, placement })
       }
@@ -27,33 +30,26 @@ export function StoryCard({
           <img
             src={story.cover}
             alt={story.coverAlt ?? ''}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             className="h-full w-full object-cover"
           />
         ) : (
           <div className="story-terminal">
-            <span className="font-mono text-[10px]">
-              ~/stories/{story.slug}
-            </span>
+            <span className="text-sm">~/stories/{story.slug}</span>
             <Terminal size={44} strokeWidth={1.4} />
-            <span className="font-mono text-xs">curiosity.exe</span>
+            <span className="text-sm">curiosity.exe</span>
           </div>
         )}
-        <span className="story-arrow">
-          <ArrowUpRight size={21} />
-        </span>
       </div>
-      <div className="p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wide">
+      <div className="entry-copy">
+        <div className="entry-meta">
           <time dateTime={story.date}>{formatStoryDate(story.date)}</time>
-          <span aria-hidden="true">·</span>
           <span>{story.readingMinutes} min read</span>
         </div>
-        <Heading className="mt-4 text-2xl font-semibold leading-tight tracking-tight group-hover:text-cobalt">
-          {story.title}
-        </Heading>
+        <Heading className="entry-title">{story.title}</Heading>
         <p className="mt-3 leading-relaxed text-muted">{story.description}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="entry-tags">
           {story.tags.map((tag) => (
             <span key={tag} className="tag">
               {tag}

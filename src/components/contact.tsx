@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePostHog } from 'posthog-js/react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, LoaderCircle, Send } from 'lucide-react'
+import { LoaderCircle, Send } from 'lucide-react'
 import { sendContact } from '../lib/contact.functions'
 import { track, reportFailure } from '../lib/analytics'
 import { contactSchema } from '../lib/contact-schema'
@@ -98,34 +98,32 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="contact-section section-space">
-      <div className="page-width grid gap-12 lg:grid-cols-2 lg:gap-24">
+    <section
+      id="contact"
+      className="contact-section contact-desk section-space"
+    >
+      <div className="page-width contact-layout">
         <div>
-          <p className="eyebrow">Got an idea?</p>
-          <h2 className="section-title">
-            Let's make
-            <br />
-            something <span className="font-serif italic">good.</span>
-          </h2>
+          <h2 className="section-title">Got an idea?</h2>
           <p className="mt-6 max-w-sm text-lg leading-relaxed">
-            A project, a question, or a chat about something you're building. My
+            A project, a question, or a chat about something you’re building. My
             inbox is open.
           </p>
           <a
-            className="contact-email mt-9 inline-flex items-center gap-3"
+            className="contact-email"
             href="mailto:adam@spicey.dev"
             onClick={() => track(posthog, 'contact_email_clicked')}
           >
-            adam@spicey.dev <ArrowUpRight size={25} />
+            adam@spicey.dev
           </a>
-          <div className="mt-10 flex gap-6 font-mono text-xs">
+          <div className="contact-socials">
             <a
               className="text-link"
               href="https://github.com/adamspicedev"
               target="_blank"
               rel="noreferrer"
             >
-              GitHub ↗
+              GitHub
             </a>
             <a
               className="text-link"
@@ -133,7 +131,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn ↗
+              LinkedIn
             </a>
           </div>
         </div>
@@ -165,13 +163,7 @@ export function Contact() {
             className="contact-form ph-no-capture"
             aria-label="Send Adam a message"
           >
-            <div className="form-heading">
-              <span className="window-dot" />
-              <span className="font-mono text-xs">
-                a little hello goes a long way
-              </span>
-            </div>
-            <div className="space-y-5 p-6 sm:p-8">
+            <div className="space-y-5">
               <div>
                 <label
                   htmlFor="email"
@@ -257,6 +249,7 @@ export function Contact() {
               <button
                 className="button button-dark w-full justify-center"
                 type="submit"
+                aria-busy={state.kind === 'sending'}
                 disabled={!siteKey || !token || state.kind === 'sending'}
               >
                 {state.kind === 'sending' ? (

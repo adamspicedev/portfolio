@@ -4,13 +4,7 @@ import { NewsTicker } from '../components/news-ticker'
 import { pageSeo, homeSeo } from '../lib/seo'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { usePostHog } from 'posthog-js/react'
-import {
-  ArrowDownToLine,
-  ArrowUpRight,
-  Asterisk,
-  Braces,
-  Sparkles,
-} from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, Asterisk } from 'lucide-react'
 import { Computer } from '../components/computer'
 import { OpenSourceContributions } from '../components/open-source-contributions'
 import { Contact } from '../components/contact'
@@ -51,27 +45,24 @@ function Home() {
     <main id="main-content" className="home-page">
       <section className="exhibition">
         <div className="page-width exhibition-layout">
-          <div>
+          <div className="exhibition-intro">
             <h1>
               Adam Spice<span>.</span>
             </h1>
-            <p className="exhibition-role">
-              Senior software developer in Auckland.
-            </p>
-            <p className="exhibition-summary">
-              I build full-stack products with React, TypeScript and Scala.
-            </p>
-            <div className="exhibition-links">
-              <a href="#projects">
-                Explore my work <ArrowUpRight size={18} />
-              </a>
-              <a
-                href="/files/AdamSpiceResume.pdf"
-                download
-                onClick={() => track(posthog, 'resume_downloaded')}
-              >
-                Grab my CV <ArrowDownToLine size={16} />
-              </a>
+            <div className="exhibition-bio">
+              <p className="exhibition-role">
+                Senior software developer in Auckland.
+              </p>
+              <div className="exhibition-links">
+                <a href="#projects">Explore my work</a>
+                <a
+                  href="/files/AdamSpiceResume.pdf"
+                  download
+                  onClick={() => track(posthog, 'resume_downloaded')}
+                >
+                  Grab my CV <ArrowDownToLine size={16} />
+                </a>
+              </div>
             </div>
           </div>
           {featured && (
@@ -110,7 +101,7 @@ function Home() {
             <h2 className="section-title">Selected projects</h2>
           </div>
         </div>
-        <div className="grid gap-7 md:grid-cols-2">
+        <div className="project-register">
           {projects.map((project) => (
             <article className="project-card" key={project.id}>
               <Link
@@ -126,31 +117,16 @@ function Home() {
                   })
                 }
               >
-                <span className="project-category font-mono">
-                  {project.category}
-                </span>
-                <div className="project-browser">
-                  <div className="browser-bar">
-                    <span />
-                    <span />
-                    <span />
-                    <span className="browser-address">
-                      {new URL(project.link).hostname}
-                    </span>
-                  </div>
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={1000}
-                    height={650}
-                    loading="lazy"
-                  />
-                </div>
-                <span className="project-open">
-                  <ArrowUpRight size={23} />
-                </span>
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1000}
+                  height={650}
+                  loading="lazy"
+                />
               </Link>
               <div className="project-details">
+                <p className="project-kind">{project.category}</p>
                 <Link
                   to="/projects/$projectId"
                   params={{ projectId: project.id }}
@@ -177,7 +153,7 @@ function Home() {
                     params={{ projectId: project.id }}
                     className="text-link font-medium"
                   >
-                    Read case study →
+                    Read case study
                   </Link>
                   <a
                     href={project.link}
@@ -191,7 +167,7 @@ function Home() {
                       })
                     }
                   >
-                    Visit project website ↗
+                    Visit project website
                   </a>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -211,10 +187,6 @@ function Home() {
         <div className="page-width about-grid">
           <div className="about-portrait">
             <div className="portrait-frame">
-              <div className="portrait-caption font-mono">
-                <span>meet the human</span>
-                <span>↗</span>
-              </div>
               <img
                 src="/images/avatar-500.webp"
                 srcSet="/images/avatar-96.webp 96w, /images/avatar-500.webp 500w"
@@ -227,23 +199,19 @@ function Home() {
             </div>
           </div>
           <div>
-            <h2 className="section-title">
-              A lifelong
-              <br />
-              <span className="font-serif italic">tinkerer.</span>
-            </h2>
+            <h2 className="section-title">A lifelong tinkerer.</h2>
             <p className="mt-6 text-lg leading-relaxed">
               It started with a Dragon 32 and a fascination with making a
               computer do something new. That curiosity never really went away.
             </p>
             <p className="mt-5 leading-relaxed text-muted">
               My path has taken me through IT support, operations, broadcast
-              graphics, and software development. Since 2018, I've been turning
+              graphics, and software development. Since 2018, I’ve been turning
               ideas into full-stack applications, with React and TypeScript at
-              the heart of much of my work.
+              the heart of much of my work. I also build with Scala.
             </p>
             <p className="mt-5 leading-relaxed text-muted">
-              Away from the keyboard, you'll find me gaming, watching movies, or
+              Away from the keyboard, you’ll find me gaming, watching movies, or
               learning something new. I like getting stuck into things.
             </p>
             <Link
@@ -273,11 +241,6 @@ function Home() {
           <div>
             <h2 className="section-title">My digital toolbox.</h2>
           </div>
-          <Braces
-            size={57}
-            strokeWidth={1.2}
-            className="text-cobalt hidden sm:block"
-          />
         </div>
         <p className="toolbox-note text-muted">
           Core technologies highlighted, with the supporting tools I work with.
@@ -310,14 +273,7 @@ function Home() {
         className="experience-section page-width section-space"
       >
         <div className="experience-intro">
-          <h2 className="section-title">
-            Many hats.
-            <br />
-            One curious
-            <br />
-            <span className="font-serif italic">head.</span>
-          </h2>
-          <Sparkles className="mt-8 text-cobalt" size={36} strokeWidth={1.2} />
+          <h2 className="section-title">Experience</h2>
         </div>
         <div className="experience-list">
           {experiencesData.map((experience) => (
@@ -344,9 +300,7 @@ function Home() {
         <div className="page-width">
           <div className="section-heading">
             <div>
-              <h2 className="section-title">
-                A few <span className="font-serif italic">stories.</span>
-              </h2>
+              <h2 className="section-title">Recent stories</h2>
             </div>
             <Link to="/blog" className="button button-outline">
               All stories <ArrowUpRight size={17} />
@@ -362,13 +316,13 @@ function Home() {
               <div className="stories-aside">
                 <Asterisk size={75} strokeWidth={1} />
                 <p className="text-3xl font-medium tracking-tight">
-                  Things I've learned.
+                  Things I’ve learned.
                   <br />
-                  Things I'm trying.
+                  Things I’m trying.
                   <br />
                   Things worth sharing.
                 </p>
-                <span className="font-mono text-xs">One story at a time.</span>
+                <span className="text-sm">One story at a time.</span>
               </div>
             )}
             {stories.length === 0 && (

@@ -4,6 +4,7 @@ import { usePostHog } from 'posthog-js/react'
 import { getProject } from '../lib/projects.functions'
 import { pageSeo } from '../lib/seo'
 import { track } from '../lib/analytics'
+import caseStudyCss from '../case-study.css?url'
 
 export const Route = createFileRoute('/projects/$projectId')({
   loader: async ({ params }) => {
@@ -12,8 +13,8 @@ export const Route = createFileRoute('/projects/$projectId')({
     if (!project) throw notFound()
     return project
   },
-  head: ({ loaderData: project }) =>
-    project
+  head: ({ loaderData: project }) => {
+    const seo = project
       ? pageSeo({
           title: `${project.title} · Project case study · Adam Spice`,
           description: project.description,
@@ -26,7 +27,12 @@ export const Route = createFileRoute('/projects/$projectId')({
           description: 'Explore Adam Spice’s projects.',
           path: '/',
           index: false,
-        }),
+        })
+    return {
+      ...seo,
+      links: [...seo.links, { rel: 'stylesheet', href: caseStudyCss }],
+    }
+  },
   component: ProjectCaseStudy,
 })
 
@@ -34,44 +40,48 @@ function ProjectCaseStudy() {
   const project = Route.useLoaderData()
   const posthog = usePostHog()
   return (
-    <main id="main-content" className="article-page">
-      <div className="article-width">
-        <Link to="/" hash="projects" className="text-link font-mono text-xs">
-          ← All projects
-        </Link>
-        <header className="article-header">
-          <p className="eyebrow">{project.category} · Case study</p>
-          <h1>{project.title}</h1>
-          <p className="mt-6 text-xl leading-relaxed text-muted">
-            {project.description}
-          </p>
-          <ul
-            className="mt-6 flex flex-wrap gap-2"
-            aria-label="Technologies used"
-          >
-            {project.tags.map((tag) => (
-              <li className="tag" key={tag}>
-                {tag}
-              </li>
-            ))}
-          </ul>
-          <a
-            className="button button-primary mt-8"
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() =>
-              track(posthog, 'project_opened', {
-                project_id: new URL(project.link).hostname,
-                placement: 'case_study',
-              })
-            }
-          >
-            Visit project website ↗
-          </a>
-        </header>
-        <ProjectScreenshot project={project} />
-        <article className="article-prose">
+    <main id="main-content" className="case-page">
+      <section className="case-opening">
+        <div className="article-width page-width case-stage">
+          <nav className="case-navigation" aria-label="Project navigation">
+            <Link to="/" hash="projects" className="case-back">
+              All projects
+            </Link>
+          </nav>
+          <div className="case-intro">
+            <h1>{project.title}</h1>
+            <p className="case-summary">{project.description}</p>
+            <a
+              className="case-visit"
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                track(posthog, 'project_opened', {
+                  project_id: new URL(project.link).hostname,
+                  placement: 'case_study',
+                })
+              }
+            >
+              Visit project website
+            </a>
+          </div>
+          <ProjectScreenshot project={project} />
+        </div>
+      </section>
+      <div className="page-width case-body">
+        <aside className="case-facts" aria-label="Project details">
+          <p>Case study</p>
+          <p>{project.category}</p>
+          {project.tags.length > 0 && (
+            <ul aria-label="Technologies used">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
+        </aside>
+        <article className="case-chapters">
           {(
             [
               ['contribution', 'My contribution'],
@@ -90,10 +100,10 @@ function ProjectCaseStudy() {
                 </section>
               ),
           )}
+          <Link to="/" hash="contact" className="case-contact">
+            Let’s talk about your project
+          </Link>
         </article>
-        <Link to="/" hash="contact" className="button button-outline mt-10">
-          Let’s talk about your project ↗
-        </Link>
       </div>
     </main>
   )
@@ -111,10 +121,10 @@ function ProjectScreenshot({
         alt={project.imageAlt || `${project.title} application screenshot`}
         width={1000}
         height={650}
-        loading="lazy"
+        fetchPriority="high"
       />
-      <figcaption className="mt-3 text-sm text-muted">
-        {project.title} — application screenshot.
+      <figcaption className="case-caption">
+        {project.title} application screenshot.
       </figcaption>
     </figure>
   )

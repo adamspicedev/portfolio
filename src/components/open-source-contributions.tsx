@@ -1,5 +1,3 @@
-import { ArrowUpRight, GitMerge } from 'lucide-react'
-
 // Curated from public upstream PRs by adamspicedev; checked 16 October 2026 (NZ).
 const contributions = [
   {
@@ -33,17 +31,10 @@ export function OpenSourceContributions() {
     <section
       id="open-source"
       aria-label="Open-source contributions"
-      className="page-width section-space"
+      className="upstream-index page-width section-space"
     >
       <div className="section-heading">
-        <div>
-          <p className="eyebrow">Open-source contributions</p>
-          <h2 className="section-title">
-            Useful changes.
-            <br />
-            Shared upstream.
-          </h2>
-        </div>
+        <h2 className="section-title">Open-source contributions</h2>
         <p className="section-note">
           Contributing to Bambuddy, a self-hosted command center for Bambu Lab
           printers.{' '}
@@ -59,7 +50,7 @@ export function OpenSourceContributions() {
         </p>
       </div>
       <p className="contributions-snapshot">
-        Selected contributions · Status checked{' '}
+        Selected contributions. Status checked{' '}
         <time dateTime="2026-10-16">16 October 2026</time> (New Zealand)
       </p>
       <div className="contribution-grid">
@@ -67,10 +58,7 @@ export function OpenSourceContributions() {
           <article className="contribution-card" key={contribution.number}>
             <div className="contribution-meta">
               <span>Bambuddy</span>
-              <span className="contribution-status">
-                <GitMerge size={14} aria-hidden="true" />
-                Merged
-              </span>
+              <span className="contribution-status">Merged</span>
             </div>
             <h3>{contribution.title}</h3>
             <p>{contribution.description}</p>
@@ -86,7 +74,6 @@ export function OpenSourceContributions() {
                 aria-label={`View Bambuddy PR #${contribution.number}`}
               >
                 View PR #{contribution.number}
-                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
               {contribution.number === 3209 && (
                 <a
@@ -97,7 +84,6 @@ export function OpenSourceContributions() {
                   aria-label="Supporting documentation PR #106"
                 >
                   Supporting documentation
-                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}
             </div>
