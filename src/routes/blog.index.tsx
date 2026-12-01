@@ -38,32 +38,13 @@ function Stories() {
   )
   return (
     <main id="main-content" className="page-width blog-index">
-      <p className="eyebrow">Notes from the keyboard</p>
-      <h1 className="section-title blog-title">
-        A curious mind.
-        <br />A few <span className="font-serif italic">stories.</span>
-      </h1>
-      <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-        Things I've learned, things I'm trying, and the occasional detour.
-        Welcome to my corner of the web.
-      </p>
-      <div className="blog-filters">
-        <fieldset
-          className="flex flex-wrap gap-2"
-          aria-label="Filter stories by topic"
-        >
-          {[null, ...tags].map((tag) => (
-            <button
-              type="button"
-              className={`filter-button ${selectedTag === tag ? 'is-selected' : ''}`}
-              key={tag === null ? 'all-stories' : `tag-${tag}`}
-              aria-pressed={selectedTag === tag}
-              onClick={() => setSelectedTag(tag)}
-            >
-              {tag ?? 'All stories'}
-            </button>
-          ))}
-        </fieldset>
+      <header className="archive-mast">
+        <div>
+          <h1 className="section-title blog-title">Notes from the keyboard</h1>
+          <p>
+            Things I’ve learned, things I’m trying, and the occasional detour.
+          </p>
+        </div>
         <div className="story-search">
           <Search size={17} />
           <label className="sr-only" htmlFor="story-search">
@@ -77,30 +58,57 @@ function Stories() {
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
+      </header>
+      <div className="archive-layout">
+        <aside className="blog-filters" aria-label="Story topics">
+          <fieldset aria-label="Filter stories by topic">
+            <legend>Topics</legend>
+            <div className="archive-topics">
+              {[null, ...tags].map((tag) => (
+                <button
+                  type="button"
+                  className={`filter-button ${selectedTag === tag ? 'is-selected' : ''}`}
+                  key={tag === null ? 'all-stories' : `tag-${tag}`}
+                  aria-pressed={selectedTag === tag}
+                  onClick={() => setSelectedTag(tag)}
+                >
+                  {tag ?? 'All stories'}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </aside>
+        <section className="archive-results" aria-label="Stories">
+          <p className="archive-count" aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? 'story' : 'stories'}
+          </p>
+          <div className="archive-stories">
+            {filtered.map((story, index) => (
+              <StoryCard
+                key={story.slug}
+                story={story}
+                placement="blog"
+                priority={index === 0}
+              />
+            ))}
+          </div>
+          {filtered.length === 0 && (
+            <div className="empty-stories">
+              <p className="text-xl">No stories match that search.</p>
+              <button
+                type="button"
+                className="button button-outline mt-5"
+                onClick={() => {
+                  setQuery('')
+                  setSelectedTag(null)
+                }}
+              >
+                Clear filters <X size={16} />
+              </button>
+            </div>
+          )}
+        </section>
       </div>
-      <p className="mb-5 font-mono text-xs text-muted" aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? 'story' : 'stories'}
-      </p>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((story) => (
-          <StoryCard key={story.slug} story={story} placement="blog" />
-        ))}
-      </div>
-      {filtered.length === 0 && (
-        <div className="empty-stories">
-          <p className="text-xl">No stories match that search.</p>
-          <button
-            type="button"
-            className="button button-outline mt-5"
-            onClick={() => {
-              setQuery('')
-              setSelectedTag(null)
-            }}
-          >
-            Clear filters <X size={16} />
-          </button>
-        </div>
-      )}
     </main>
   )
 }

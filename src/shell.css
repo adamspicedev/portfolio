@@ -1,0 +1,299 @@
+/* Hallmark · built: portfolio · redesign: full · theme: locked brand · genre: editorial · shape: product exhibition · nav: edge-aligned · footer: signature · material: existing work and links */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: hierarchy; made the email the contact section’s primary address and gave each contribution a ruled column. */
+:root {
+  --shell-mist: #d7e4d7;
+  --shell-rule-dark: #4a695e;
+}
+
+.portfolio-mast .site-header {
+  height: 5rem;
+  min-height: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.portfolio-mast .wordmark {
+  color: inherit;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.portfolio-mast .wordmark-star {
+  margin-top: -0.6em;
+}
+
+.portfolio-mast .main-nav {
+  font-size: 1rem;
+  gap: clamp(var(--space-md), 2.6vw, 2.75rem);
+}
+
+.portfolio-mast .main-nav > a {
+  min-height: 44px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+.portfolio-mast .main-nav > a:is(:hover, .active) {
+  color: inherit;
+  text-decoration-line: underline;
+}
+
+.portfolio-mast .main-nav > .nav-contact {
+  color: inherit;
+  border-radius: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--color-line);
+  padding-inline: clamp(var(--space-md), 2.6vw, 2.75rem) 0;
+}
+
+body:has(.home-page) .portfolio-mast {
+  color: var(--color-paper);
+  background: var(--color-ink-2);
+}
+
+body:has(.home-page) .portfolio-mast .site-header,
+body:has(.home-page) .portfolio-mast .nav-contact {
+  border-color: var(--shell-rule-dark);
+}
+
+body:has(.home-page) .portfolio-mast .wordmark-star {
+  color: var(--color-signal);
+}
+
+.portfolio-mast :focus-visible,
+.portfolio-colophon :focus-visible,
+.upstream-index :focus-visible,
+.contact-desk :focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+body:has(.home-page) .portfolio-mast :focus-visible {
+  outline-color: var(--color-signal);
+}
+
+.portfolio-colophon .site-footer {
+  align-items: end;
+  padding-block: clamp(var(--space-xl), 5vw, 5rem);
+}
+
+.colophon-signature .wordmark {
+  gap: 0;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.85;
+  color: var(--color-ink);
+}
+
+.colophon-signature .wordmark svg {
+  align-self: start;
+  width: 0.4em;
+  height: 0.4em;
+  color: var(--color-cobalt);
+}
+
+.portfolio-colophon .site-footer p {
+  margin-top: var(--space-md);
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.colophon-links,
+.contact-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+
+.colophon-links a,
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+.upstream-index .section-heading {
+  align-items: start;
+}
+
+.upstream-index .section-title {
+  max-width: 13ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.upstream-index .section-note {
+  max-width: 35ch;
+  text-align: start;
+}
+
+.upstream-index .contribution-grid {
+  gap: clamp(var(--space-lg), 3vw, 3rem);
+}
+
+.upstream-index .contribution-card {
+  padding: 1.15rem 0 0;
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+  border-radius: 0;
+}
+
+.upstream-index .contribution-card h3 {
+  font-size: clamp(1.45rem, 2.15vw, 2rem);
+  margin-block: 1.6rem 0.6rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.upstream-index .contribution-meta,
+.upstream-index .contributions-snapshot,
+.upstream-index .contribution-details p {
+  font: 400 0.875rem/1.5 var(--font-sans);
+  letter-spacing: normal;
+}
+
+.upstream-index .contribution-details a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.contact-section.contact-desk {
+  background: var(--shell-mist);
+  color: var(--color-ink);
+  border-block: 0;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 8rem);
+}
+
+.contact-desk .section-title {
+  font-size: clamp(3.15rem, 6vw, 5.75rem);
+  line-height: 0.96;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.contact-desk .contact-email {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  margin-block: 2rem 0.6rem;
+  color: var(--color-ink-2);
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.16em;
+  font-size: clamp(1.5rem, 3.3vw, 3.3rem);
+  overflow-wrap: anywhere;
+}
+
+.contact-desk .contact-form {
+  overflow: visible;
+  align-self: start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.contact-desk .contact-form :is(input, textarea) {
+  font-size: 1rem;
+  background: var(--color-paper);
+  border-radius: 0.25rem;
+}
+
+.contact-desk .contact-unavailable {
+  align-self: end;
+  max-width: 32ch;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--color-line-control);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-mast .site-header {
+    height: 4.25rem;
+  }
+
+  .portfolio-mast .menu-toggle {
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .portfolio-mast .main-nav {
+    inset-block-start: calc(100% - 1px);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .portfolio-mast .main-nav > .nav-contact {
+    border: 0;
+    padding-inline: 0;
+  }
+
+  body:has(.home-page) .portfolio-mast .main-nav :focus-visible {
+    outline-color: var(--color-cobalt);
+  }
+
+  .portfolio-colophon .site-footer {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .upstream-index .contribution-card h3 {
+    margin-top: var(--space-md);
+  }
+}
+
+.portfolio-mast :is(button, a):active,
+.portfolio-colophon a:active,
+.contact-desk :is(button, a):active {
+  opacity: 0.8;
+}
+.portfolio-mast button:disabled,
+.contact-desk button:disabled {
+  cursor: not-allowed;
+}
+.contact-desk button:disabled[aria-busy='true'] {
+  cursor: progress;
+}
+.contact-desk .section-title,
+.upstream-index .section-title {
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) and (scripting: none) {
+  .portfolio-mast .site-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: var(--space-md) 0;
+  }
+  .portfolio-mast .menu-toggle {
+    display: none;
+  }
+  .portfolio-mast .main-nav {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    background: none;
+    border: 0;
+    color: inherit;
+    width: 100%;
+    padding: 0;
+  }
+}

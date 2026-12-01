@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "shape": "Exhibition",
+    "theme": "locked portfolio",
+    "axes": "pine / Space Grotesk / citron",
+    "hero": "masthead and product stage",
+    "nav": "edge aligned",
+    "footer": "signature",
+    "imagery": "published project screen and story artwork",
+    "photos": [],
+    "entry": "project register",
+    "fingerprint": "Rowberry exhibition",
+    "sections": [
+      "work",
+      "contributions",
+      "about",
+      "Dragon 32",
+      "skills",
+      "experience",
+      "writing",
+      "contact"
+    ],
+    "signature": "Rowberry at working scale",
+    "prompt": "Redesign the public portfolio for hiring teams and readers",
+    "date": "2026-12-01"
+  }
+]

@@ -1,0 +1,159 @@
+/* Hallmark · theme: locked portfolio · redesign: full · shape: Exhibition · hero: Stage · signature: the running project at reading scale */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V4 · weakest: E, gave the case notes one steady column and moved technology metadata into its own rail */
+:root {
+  --case-pine: #153d34;
+  --case-mist: #d2e1d5;
+}
+
+.case-opening {
+  background: var(--case-pine);
+  color: var(--color-paper);
+}
+
+.case-stage.article-width {
+  width: min(1184px, calc(100% - clamp(40px, 8vw, 96px)));
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(var(--space-lg), 4vw, 56px);
+  align-items: center;
+  padding-block: clamp(var(--space-lg), 4vw, 48px) clamp(48px, 6vw, 88px);
+}
+
+.case-navigation {
+  grid-column: 1 / -1;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--case-mist);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.case-intro h1,
+.case-chapters h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+
+.case-intro h1 {
+  font-size: clamp(3rem, 6.5vw, 6.5rem);
+}
+
+.case-summary {
+  margin-block: 1.25rem 2rem;
+  max-width: 36ch;
+  line-height: 1.5;
+  font-size: clamp(1.125rem, 1.45vw, 1.4rem);
+}
+
+.case-visit,
+.case-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  font-weight: 600;
+}
+
+.case-visit {
+  padding: 0.7em 1.35em;
+  border-radius: 999px;
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.case-opening a:focus-visible {
+  outline-color: var(--color-signal);
+}
+
+.case-page a:active {
+  transform: translateY(1px);
+}
+
+.case-visit:hover,
+.case-contact {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.case-stage figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.case-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-caption {
+  margin-top: var(--space-sm);
+  color: var(--case-mist);
+  font-size: 0.875rem;
+}
+
+.case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(var(--space-lg), 4vw, 56px);
+  padding-block: clamp(44px, 6vw, 88px);
+}
+
+.case-facts {
+  max-width: 32ch;
+  color: var(--color-muted);
+}
+.case-facts p:first-child {
+  font-size: 1.375rem;
+  color: var(--color-ink);
+  margin-bottom: 0.4rem;
+}
+.case-facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2rem;
+  row-gap: var(--space-xs);
+  border-top: 1px solid var(--color-line);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  font: 0.875rem/1.5 var(--font-mono);
+}
+.case-chapters {
+  min-width: 0;
+  max-width: 66ch;
+}
+.case-chapters section + section {
+  margin-top: 2.4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--color-line);
+}
+.case-chapters h2 {
+  font-size: clamp(1.7rem, 3vw, 2.75rem);
+  margin-bottom: var(--space-md);
+}
+.case-chapters p {
+  color: var(--color-muted);
+  line-height: 1.68;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.case-contact {
+  color: var(--color-cobalt);
+  margin-top: 2rem;
+}
+@media (max-width: 760px) {
+  .case-stage.article-width,
+  .case-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-body {
+    gap: var(--space-xl);
+  }
+}
