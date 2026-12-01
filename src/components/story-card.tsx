@@ -2,7 +2,6 @@ import { track } from '../lib/analytics'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Terminal } from 'lucide-react'
 import { usePostHog } from 'posthog-js/react'
-import { sketchCover } from '../lib/sketch-covers'
 import { formatStoryDate, type StorySummary } from '../lib/story-schema'
 
 export function StoryCard({
@@ -13,7 +12,7 @@ export function StoryCard({
   placement: 'home' | 'blog'
 }) {
   const posthog = usePostHog()
-  const sketch = sketchCover(story.cover)
+  const Heading = placement === 'blog' ? 'h2' : 'h3'
   return (
     <Link
       to="/blog/$slug"
@@ -24,14 +23,7 @@ export function StoryCard({
       }
     >
       <div className="story-art">
-        {sketch ? (
-          <img
-            src={sketch.src}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-contain"
-          />
-        ) : story.cover ? (
+        {story.cover ? (
           <img
             src={story.cover}
             alt={story.coverAlt ?? ''}
@@ -57,9 +49,9 @@ export function StoryCard({
           <span aria-hidden="true">·</span>
           <span>{story.readingMinutes} min read</span>
         </div>
-        <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-tight group-hover:text-cobalt">
+        <Heading className="mt-4 text-2xl font-semibold leading-tight tracking-tight group-hover:text-cobalt">
           {story.title}
-        </h3>
+        </Heading>
         <p className="mt-3 leading-relaxed text-muted">{story.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {story.tags.map((tag) => (

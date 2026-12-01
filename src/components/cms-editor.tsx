@@ -7,7 +7,6 @@ import remarkGfm from 'remark-gfm'
 import { usePostHog } from 'posthog-js/react'
 import { editorSchema, type CmsStory } from '../lib/cms-schema'
 import { saveCmsStory } from '../lib/cms.functions'
-import { sketchCover } from '../lib/sketch-covers'
 import { publicationDate, safeContentUrl } from '../lib/story-schema'
 import { CoverUpload } from './cover-upload'
 
@@ -39,9 +38,8 @@ export function CmsEditor({
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [message, setMessage] = useState('')
-  const sketch = sketchCover(form.cover)
-  const previewCover = sketch?.src ?? safeContentUrl(form.cover)
-  const previewCoverAlt = sketch?.alt ?? form.coverAlt
+  const previewCover = safeContentUrl(form.cover)
+  const previewCoverAlt = form.coverAlt
   const dirty = JSON.stringify(form) !== JSON.stringify(initial)
   useBlocker({
     shouldBlockFn: () =>

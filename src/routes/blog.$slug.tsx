@@ -1,4 +1,3 @@
-import { sketchCover } from '../lib/sketch-covers'
 import { pageSeo, storySeo } from '../lib/seo'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -32,7 +31,6 @@ export const Route = createFileRoute('/blog/$slug')({
 })
 function Story() {
   const story = Route.useLoaderData()
-  const sketch = sketchCover(story.cover)
   return (
     <main id="main-content" className="article-page">
       <div className="article-width">
@@ -60,10 +58,10 @@ function Story() {
             ))}
           </div>
         </header>
-        {(sketch || story.cover) && (
+        {story.cover && (
           <img
-            src={sketch?.src ?? story.cover}
-            alt={sketch?.alt ?? story.coverAlt ?? ''}
+            src={story.cover}
+            alt={story.coverAlt ?? ''}
             className="article-cover"
             fetchPriority="high"
             decoding="async"

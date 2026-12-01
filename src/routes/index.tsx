@@ -1,17 +1,14 @@
+import { useHomeMotion } from '../components/home-motion'
 import { track } from '../lib/analytics'
 import { NewsTicker } from '../components/news-ticker'
-import { useHomeMotion, useHomeParallax } from '../components/home-motion'
-import '../home-refresh.css'
 import { pageSeo, homeSeo } from '../lib/seo'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { usePostHog } from 'posthog-js/react'
 import {
-  ArrowDown,
   ArrowDownToLine,
   ArrowUpRight,
   Asterisk,
   Braces,
-  Code2,
   Sparkles,
 } from 'lucide-react'
 import { Computer } from '../components/computer'
@@ -42,91 +39,76 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   useHomeMotion()
-  const heroRef = useHomeParallax()
   const posthog = usePostHog()
   const { stories, projects } = Route.useLoaderData()
+  const featured =
+    projects.find(
+      (project) => new URL(project.link).hostname === 'rowberry.spicey.dev',
+    ) ?? projects[0]
+  const isRowberry =
+    featured && new URL(featured.link).hostname === 'rowberry.spicey.dev'
   return (
     <main id="main-content" className="home-page">
-      <section className="hero page-width" ref={heroRef}>
-        <div className="hero-copy">
-          <div className="hero-index font-mono" aria-hidden="true">
-            <span>01 / INTRO</span>
-            <span className="hero-index-rule" />
-            <span>PORTFOLIO</span>
+      <section className="exhibition">
+        <div className="page-width exhibition-layout">
+          <div>
+            <h1>
+              Adam Spice<span>.</span>
+            </h1>
+            <p className="exhibition-role">
+              Senior software developer in Auckland.
+            </p>
+            <p className="exhibition-summary">
+              I build full-stack products with React, TypeScript and Scala.
+            </p>
+            <div className="exhibition-links">
+              <a href="#projects">
+                Explore my work <ArrowUpRight size={18} />
+              </a>
+              <a
+                href="/files/AdamSpiceResume.pdf"
+                download
+                onClick={() => track(posthog, 'resume_downloaded')}
+              >
+                Grab my CV <ArrowDownToLine size={16} />
+              </a>
+            </div>
           </div>
-          <div className="hero-intro">
-            <span className="font-mono text-xs">
-              Adam Spice / software developer
-            </span>
-          </div>
-          <h1>
-            A website
-            <br />
-            in{' '}
-            <span className="hero-web">
-              pencil<span className="hero-period">.</span>
-            </span>
-          </h1>
-          <p className="hero-description">
-            Auckland-based senior software developer building full-stack
-            products with React, TypeScript and Scala.
-            <br />
-            Curious human. A maker at heart.
-          </p>
-          <div className="hero-actions flex flex-wrap gap-3">
-            <a href="#projects" className="button button-primary">
-              Explore my work <ArrowUpRight size={18} />
-            </a>
-            <a
-              href="/files/AdamSpiceResume.pdf"
-              download
-              className="button button-outline hero-cv"
-              onClick={() => track(posthog, 'resume_downloaded')}
+          {featured && (
+            <Link
+              className="exhibit"
+              to="/projects/$projectId"
+              params={{ projectId: featured.id }}
             >
-              Grab my CV <ArrowDownToLine size={16} />
-            </a>
-          </div>
-          <div className="hero-footnote">
-            <span className="status-dot" />
-            <span className="font-mono text-[10px]">
-              Making useful things. Having fun doing it.
-            </span>
-          </div>
+              <div className="exhibit-caption">
+                <div>
+                  <h2>{featured.title}</h2>
+                  <p>
+                    {isRowberry
+                      ? 'A PostgreSQL workspace. Saved queries and recoverable drafts stay on your device.'
+                      : featured.description}
+                  </p>
+                </div>
+                <ArrowUpRight aria-hidden="true" />
+              </div>
+              <div className="exhibit-image">
+                <img
+                  src={featured.image}
+                  alt={featured.imageAlt}
+                  width={1000}
+                  height={650}
+                  fetchPriority="high"
+                />
+              </div>
+            </Link>
+          )}
         </div>
-        <div className="hero-visual">
-          <div className="hero-visual-grid" aria-hidden="true" />
-          <div className="hero-visual-ring" aria-hidden="true" />
-          <div className="hero-visual-frame" aria-hidden="true">
-            <span>FIG. 01 / WORKSTATION</span>
-            <span className="hero-visual-mark">
-              A<span>.</span>S
-            </span>
-          </div>
-          <div className="hero-visual-object">
-            <Computer />
-          </div>
-        </div>
-        <a className="scroll-cue" href="#projects">
-          <ArrowDown size={15} />
-          <span className="font-mono text-[10px]">There's more down here</span>
-        </a>
       </section>
-      <NewsTicker />
       <section id="projects" className="page-width section-space">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">02 / Some things I've made</p>
-            <h2 className="section-title">
-              A little work.
-              <br />A lot of{' '}
-              <span className="font-serif italic">curiosity.</span>
-            </h2>
+            <h2 className="section-title">Selected projects</h2>
           </div>
-          <p className="section-note">
-            From a first idea to the last little detail.
-            <br />
-            Here’s what I’ve been building.
-          </p>
         </div>
         <div className="grid gap-7 md:grid-cols-2">
           {projects.map((project) => (
@@ -157,16 +139,8 @@ function Home() {
                     </span>
                   </div>
                   <img
-                    src={
-                      new URL(project.link).hostname === 'rowberry.spicey.dev'
-                        ? '/sketch/sketch-rowberry.svg'
-                        : project.image
-                    }
-                    alt={
-                      new URL(project.link).hostname === 'rowberry.spicey.dev'
-                        ? 'Hand-drawn diagram of the Rowberry workspace'
-                        : project.imageAlt
-                    }
+                    src={project.image}
+                    alt={project.imageAlt}
                     width={1000}
                     height={650}
                     loading="lazy"
@@ -251,20 +225,8 @@ function Home() {
                 loading="lazy"
               />
             </div>
-            <span className="portrait-sticker">
-              <Code2 size={28} />
-              <span className="font-mono text-[11px]">
-                curious since
-                <br />
-                the Dragon 32
-              </span>
-            </span>
-            <div className="about-scribble" aria-hidden="true">
-              that's me! ↗
-            </div>
           </div>
           <div>
-            <p className="eyebrow">03 / Behind the keyboard</p>
             <h2 className="section-title">
               A lifelong
               <br />
@@ -294,10 +256,21 @@ function Home() {
           </div>
         </div>
       </section>
+      <div className="retro-room">
+        <div className="page-width retro-layout">
+          <div>
+            <h2 className="section-title">The Dragon 32</h2>
+            <p>
+              My first computer. Explore the model or play Night Shift in the
+              arcade.
+            </p>
+          </div>
+          <Computer />
+        </div>
+      </div>
       <section id="skills" className="page-width toolkit-section section-space">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">04 / Tools of the trade</p>
             <h2 className="section-title">My digital toolbox.</h2>
           </div>
           <Braces
@@ -337,7 +310,6 @@ function Home() {
         className="experience-section page-width section-space"
       >
         <div className="experience-intro">
-          <p className="eyebrow">05 / The road so far</p>
           <h2 className="section-title">
             Many hats.
             <br />
@@ -372,7 +344,6 @@ function Home() {
         <div className="page-width">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">06 / Notes from the keyboard</p>
               <h2 className="section-title">
                 A few <span className="font-serif italic">stories.</span>
               </h2>
@@ -409,6 +380,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <NewsTicker />
       <Contact />
     </main>
   )

@@ -87,10 +87,12 @@ test('homepage renders on the server and links to the real résumé', async ({
 }) => {
   const response = await request.get('/')
   expect(response.ok()).toBe(true)
-  expect(await response.text()).toContain('A website')
+  expect(await response.text()).toContain(
+    'Senior software developer in Auckland.',
+  )
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'A websitein pencil.',
+    'Adam Spice.',
   )
   const homeStories = page.locator('.stories-section a.story-card')
   await expect(homeStories).toHaveCount(6)
@@ -150,18 +152,10 @@ test('contact form disables sending and offers direct email when verification is
   page,
 }) => {
   await page.goto('/#contact')
-  await page
-    .getByLabel('Your email', { exact: true })
-    .fill('visitor@example.com')
-  const text = 'A message that should stay in the form if sending fails.'
-  await page.getByLabel("What's on your mind?", { exact: true }).fill(text)
+  await expect(page.getByLabel('Your email', { exact: true })).toHaveCount(0)
   await expect(
-    page.getByRole('button', { name: 'Send message', exact: true }),
-  ).toBeDisabled()
-  await expect(page.getByRole('status')).toContainText('currently offline')
-  await expect(
-    page.getByLabel("What's on your mind?", { exact: true }),
-  ).toHaveValue(text)
+    page.getByText(/contact form is currently offline/),
+  ).toBeVisible()
   await expect(
     page.getByRole('link', { name: 'adam@spicey.dev' }),
   ).toHaveAttribute('href', 'mailto:adam@spicey.dev')
@@ -279,8 +273,10 @@ test('new technology stories render their covers and source links', async ({
       title ?? '',
     )
     const cover = page.locator('.article-cover')
-    const sketch = `/sketch/sketch-${image === 'passkeys' ? 'passkey' : image}.svg`
-    await expect(cover).toHaveAttribute('src', sketch)
+    await expect(cover).toHaveAttribute(
+      'src',
+      `/images/stories/graphite/${image}.webp`,
+    )
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       new RegExp(`/images/stories/graphite/${image}\\.webp$`),
@@ -485,7 +481,7 @@ test('public and private routes expose safe server-rendered social previews', as
     'property="og:image:alt" content="A data centre connects',
   )
   expect(await (await request.get('/blog')).text()).toContain(
-    'src="/sketch/sketch-power.svg" alt=""',
+    'src="/images/stories/graphite/power.webp"',
   )
   expect((await request.get('/images/social-preview.jpg')).status()).toBe(200)
 })

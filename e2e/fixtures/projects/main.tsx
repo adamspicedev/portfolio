@@ -10,7 +10,7 @@ import { CmsEditor } from '../../../src/components/cms-editor'
 import { ProjectDashboard } from '../../../src/components/project-dashboard'
 import type { CmsProject } from '../../../src/lib/project-schema'
 import '../../../src/styles.css'
-import '../../../src/margin-notes.css'
+import '../../../src/portfolio.css'
 function Fixture() {
   const [projects, setProjects] = useState<CmsProject[]>([])
   return (

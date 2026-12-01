@@ -6,7 +6,7 @@ import { usePostHog } from 'posthog-js/react'
 import { reportHandledError } from '../lib/client-telemetry'
 import { Footer, Header, NotFound } from '../components/site-shell'
 import appCss from '../styles.css?url'
-import sketchCss from '../margin-notes.css?url'
+import portfolioCss from '../portfolio.css?url'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -20,12 +20,12 @@ export const Route = createRootRoute({
       }).meta,
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#f5efdf' },
+      { name: 'theme-color', content: '#153d34' },
       { property: 'og:site_name', content: 'Adam Spice' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'stylesheet', href: sketchCss },
+      { rel: 'stylesheet', href: portfolioCss },
       { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48 96x96' },
       {
         rel: 'icon',
@@ -127,6 +127,20 @@ function DocumentContent({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <filter id="story-pine" colorInterpolationFilters="sRGB">
+              {/* Map luminance to pine and paper, retaining warm accents as citron. */}
+              <feColorMatrix
+                type="matrix"
+                values=".45 .65 -.21 0 .065
+                        .37 .58 -.21 0 .20
+                        -.16 .70 .22 0 .16
+                        0 0 0 1 0"
+              />
+            </filter>
+          </defs>
+        </svg>
         <Header />
         {children}
         <Footer />

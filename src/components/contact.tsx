@@ -137,149 +137,158 @@ export function Contact() {
             </a>
           </div>
         </div>
-        <form
-          onSubmit={submit}
-          onChange={(event) => {
-            if (
-              (event.target instanceof HTMLInputElement &&
-                event.target.name !== 'website') ||
-              event.target instanceof HTMLTextAreaElement
-            )
+        {siteKey ? (
+          <form
+            onSubmit={submit}
+            onChange={(event) => {
+              if (
+                (event.target instanceof HTMLInputElement &&
+                  event.target.name !== 'website') ||
+                event.target instanceof HTMLTextAreaElement
+              )
+                start()
+            }}
+            onInvalidCapture={(event) => {
+              if (
+                validationReported.current ||
+                new FormData(event.currentTarget).get('website')
+              )
+                return
+              validationReported.current = true
+              queueMicrotask(() => {
+                validationReported.current = false
+              })
               start()
-          }}
-          onInvalidCapture={(event) => {
-            if (
-              validationReported.current ||
-              new FormData(event.currentTarget).get('website')
-            )
-              return
-            validationReported.current = true
-            queueMicrotask(() => {
-              validationReported.current = false
-            })
-            start()
-            track(posthog, 'contact_attempted')
-            track(posthog, 'contact_failed', { reason: 'validation' })
-          }}
-          className="contact-form ph-no-capture"
-          aria-label="Send Adam a message"
-        >
-          <div className="form-heading">
-            <span className="window-dot" />
-            <span className="font-mono text-xs">
-              a little hello goes a long way
-            </span>
-          </div>
-          <div className="space-y-5 p-6 sm:p-8">
-            <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                Your email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                maxLength={254}
-                placeholder="you@example.com"
-                disabled={state.kind === 'sending'}
-              />
+              track(posthog, 'contact_attempted')
+              track(posthog, 'contact_failed', { reason: 'validation' })
+            }}
+            className="contact-form ph-no-capture"
+            aria-label="Send Adam a message"
+          >
+            <div className="form-heading">
+              <span className="window-dot" />
+              <span className="font-mono text-xs">
+                a little hello goes a long way
+              </span>
             </div>
-            <div>
-              <label
-                htmlFor="message"
-                className="mb-2 block text-sm font-medium"
-              >
-                What's on your mind?
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                minLength={10}
-                maxLength={5000}
-                rows={4}
-                placeholder="Hey Adam…"
-                disabled={state.kind === 'sending'}
-              />
-            </div>
-            <div className="honeypot" aria-hidden="true">
-              <label htmlFor="website">Website</label>
-              <input
-                id="website"
-                name="website"
-                tabIndex={-1}
-                autoComplete="off"
-              />
-            </div>
-            {siteKey ? (
-              <Turnstile
-                key={verificationAttempt}
-                ref={widget}
-                siteKey={siteKey}
-                onToken={(value) => {
-                  currentToken.current = value
-                  setToken(value)
-                  if (value) setVerificationError(false)
-                }}
-                onUnavailable={() => setVerificationError(true)}
-              />
-            ) : null}
-            <output aria-live="polite" className="block text-sm">
-              {!siteKey
-                ? 'The contact form is currently offline. Please email adam@spicey.dev directly.'
-                : verificationError
-                  ? 'Verification is unavailable. Please retry the verification or email adam@spicey.dev directly.'
-                  : !token
-                    ? 'Complete the human verification before sending.'
-                    : 'Verification complete. Ready to send.'}
-            </output>
-            {siteKey && verificationError && (
+            <div className="space-y-5 p-6 sm:p-8">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-2 block text-sm font-medium"
+                >
+                  Your email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                  placeholder="you@example.com"
+                  disabled={state.kind === 'sending'}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-medium"
+                >
+                  What's on your mind?
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  minLength={10}
+                  maxLength={5000}
+                  rows={4}
+                  placeholder="Hey Adam…"
+                  disabled={state.kind === 'sending'}
+                />
+              </div>
+              <div className="honeypot" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              {siteKey ? (
+                <Turnstile
+                  key={verificationAttempt}
+                  ref={widget}
+                  siteKey={siteKey}
+                  onToken={(value) => {
+                    currentToken.current = value
+                    setToken(value)
+                    if (value) setVerificationError(false)
+                  }}
+                  onUnavailable={() => setVerificationError(true)}
+                />
+              ) : null}
+              <output aria-live="polite" className="block text-sm">
+                {!siteKey
+                  ? 'The contact form is currently offline. Please email adam@spicey.dev directly.'
+                  : verificationError
+                    ? 'Verification is unavailable. Please retry the verification or email adam@spicey.dev directly.'
+                    : !token
+                      ? 'Complete the human verification before sending.'
+                      : 'Verification complete. Ready to send.'}
+              </output>
+              {siteKey && verificationError && (
+                <button
+                  type="button"
+                  className="text-link"
+                  disabled={state.kind === 'sending'}
+                  onClick={() => {
+                    currentToken.current = ''
+                    setToken('')
+                    setVerificationError(false)
+                    setVerificationAttempt((value) => value + 1)
+                  }}
+                >
+                  Retry verification
+                </button>
+              )}
               <button
-                type="button"
-                className="text-link"
-                disabled={state.kind === 'sending'}
-                onClick={() => {
-                  currentToken.current = ''
-                  setToken('')
-                  setVerificationError(false)
-                  setVerificationAttempt((value) => value + 1)
-                }}
+                className="button button-dark w-full justify-center"
+                type="submit"
+                disabled={!siteKey || !token || state.kind === 'sending'}
               >
-                Retry verification
+                {state.kind === 'sending' ? (
+                  <>
+                    Sending…{' '}
+                    <LoaderCircle size={17} className="loading-spinner" />
+                  </>
+                ) : (
+                  <>
+                    Send message <Send size={16} />
+                  </>
+                )}
               </button>
-            )}
-            <button
-              className="button button-dark w-full justify-center"
-              type="submit"
-              disabled={!siteKey || !token || state.kind === 'sending'}
-            >
-              {state.kind === 'sending' ? (
-                <>
-                  Sending…{' '}
-                  <LoaderCircle size={17} className="loading-spinner" />
-                </>
-              ) : (
-                <>
-                  Send message <Send size={16} />
-                </>
-              )}
-            </button>
-            <div aria-live="polite" aria-atomic="true">
-              {state.kind === 'success' && (
-                <p className="text-sm">
-                  Message sent. Thanks for saying hello!
-                </p>
-              )}
-              {state.kind === 'error' && (
-                <p className="text-sm" role="alert">
-                  {state.message}
-                </p>
-              )}
+              <div aria-live="polite" aria-atomic="true">
+                {state.kind === 'success' && (
+                  <p className="text-sm">
+                    Message sent. Thanks for saying hello!
+                  </p>
+                )}
+                {state.kind === 'error' && (
+                  <p className="text-sm" role="alert">
+                    {state.message}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        </form>
+          </form>
+        ) : (
+          <p className="contact-unavailable">
+            The contact form is currently offline. Please email Adam directly.
+          </p>
+        )}
       </div>
     </section>
   )

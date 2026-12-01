@@ -32,8 +32,6 @@ export const Route = createFileRoute('/projects/$projectId')({
 
 function ProjectCaseStudy() {
   const project = Route.useLoaderData()
-  const hasWorkspaceSketch =
-    new URL(project.link).hostname === 'rowberry.spicey.dev'
   const posthog = usePostHog()
   return (
     <main id="main-content" className="article-page">
@@ -72,11 +70,12 @@ function ProjectCaseStudy() {
             Visit project website ↗
           </a>
         </header>
+        <ProjectScreenshot project={project} />
         <article className="article-prose">
           {(
             [
-              ['problem', 'The problem'],
               ['contribution', 'My contribution'],
+              ['problem', 'The problem'],
               ['decisions', 'Key decisions'],
               ['results', 'Results'],
             ] as const
@@ -91,29 +90,6 @@ function ProjectCaseStudy() {
                 </section>
               ),
           )}
-          <section>
-            <h2>A look at the app</h2>
-            {hasWorkspaceSketch && (
-              <figure className="workspace-sketch">
-                <img
-                  src="/sketch/sketch-rowberry.svg"
-                  alt="Pen sketch of the schema explorer, SQL editor and results grid"
-                  width={360}
-                  height={240}
-                  loading="lazy"
-                />
-                <figcaption>Rowberry workspace, drawn in pen.</figcaption>
-              </figure>
-            )}
-            {hasWorkspaceSketch ? (
-              <details className="project-screenshot">
-                <summary>See the real workspace</summary>
-                <ProjectScreenshot project={project} />
-              </details>
-            ) : (
-              <ProjectScreenshot project={project} />
-            )}
-          </section>
         </article>
         <Link to="/" hash="contact" className="button button-outline mt-10">
           Let’s talk about your project ↗
