@@ -1,9 +1,9 @@
 import type { Story } from './story-schema'
 
 export const siteUrl = 'https://spicey.dev'
-export const socialImage = '/images/social-preview.jpg'
+export const socialImage = '/images/social-preview-workbench.jpg'
 export const socialImageAlt =
-  'Adam Spice, full-stack developer, beside the spicey wordmark on a lavender background'
+  'Adam Spice’s name beside a cream retro terminal on a pine-green background'
 
 export const homeTitle = 'Adam Spice · Full-stack React & TypeScript Developer'
 export const homeDescription =

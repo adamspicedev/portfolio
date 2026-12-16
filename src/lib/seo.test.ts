@@ -117,7 +117,7 @@ test('sharing includes descriptive cover alt and branded fallback for stories wi
   const fallback = storySeo({ ...story, cover: undefined })
   expect(
     fallback.meta.find((meta) => meta.property === 'og:image')?.content,
-  ).toBe('https://spicey.dev/images/social-preview.jpg')
+  ).toBe('https://spicey.dev/images/social-preview-workbench.jpg')
 })
 
 test('cover descriptions migrate additively, persist and remain readable by previous schemas', async () => {

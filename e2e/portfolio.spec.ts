@@ -447,10 +447,10 @@ test('public and private routes expose safe server-rendered social previews', as
     const html = await response.text()
     expect(response.status()).toBe(200)
     expect(html).toContain(
-      'property="og:image" content="https://spicey.dev/images/social-preview.jpg"',
+      'property="og:image" content="https://spicey.dev/images/social-preview-workbench.jpg"',
     )
     expect(html).toContain(
-      'property="og:image:alt" content="Adam Spice, full-stack developer',
+      'property="og:image:alt" content="Adam Spice’s name beside a cream retro terminal',
     )
     expect(html).toContain('name="twitter:image:alt"')
     expect(html).toContain('name="robots" content="index, follow"')
@@ -483,16 +483,18 @@ test('public and private routes expose safe server-rendered social previews', as
   expect(await (await request.get('/blog')).text()).toContain(
     'src="/images/stories/graphite/power.webp"',
   )
-  expect((await request.get('/images/social-preview.jpg')).status()).toBe(200)
+  expect(
+    (await request.get('/images/social-preview-workbench.jpg')).status(),
+  ).toBe(200)
 })
 
-test('browser, touch and install icons use the graphite site mark', async ({
+test('browser, touch and install icons use the workbench site mark', async ({
   request,
 }) => {
   const html = await (await request.get('/')).text()
-  const iconRoot = '/icons/graphite'
+  const iconRoot = '/icons/workbench'
   for (const path of [
-    '/favicon.ico',
+    '/favicon.ico?v=workbench',
     `${iconRoot}/favicon.svg`,
     `${iconRoot}/favicon-16x16.png`,
     `${iconRoot}/favicon-32x32.png`,
@@ -503,14 +505,14 @@ test('browser, touch and install icons use the graphite site mark', async ({
   }
   const vector = await request.get(`${iconRoot}/favicon.svg`)
   const mark = await vector.text()
-  for (const colour of ['#2b2d31', '#d9dadc', '#ffc93c'])
+  for (const colour of ['#153d34', '#f7f7f2', '#d9f16f'])
     expect(mark).toContain(colour)
   expect(await (await request.get('/favicon.svg')).text()).toBe(mark)
-  expect(html).toContain('rel="manifest" href="/manifest.json"')
+  expect(html).toContain('rel="manifest" href="/manifest.json?v=workbench"')
   const manifest = await (await request.get('/manifest.json')).json()
   expect(manifest.name).toBe('Adam Spice')
   expect(manifest.short_name).toBe('spicey')
-  expect(manifest.theme_color).toBe('#2b2d31')
+  expect(manifest.theme_color).toBe('#153d34')
   for (const size of [36, 48, 72, 96, 144, 192, 512]) {
     const src = `${iconRoot}/android-icon-${size}x${size}.png`
     expect(manifest.icons).toContainEqual(
