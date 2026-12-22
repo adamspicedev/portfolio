@@ -6,6 +6,7 @@ import {
   createRoute,
   RouterProvider,
 } from '@tanstack/react-router'
+import { StudioAuthLayout } from '../../../src/components/studio-auth-layout'
 import { CmsEditor } from '../../../src/components/cms-editor'
 import { ProjectDashboard } from '../../../src/components/project-dashboard'
 import type { CmsProject } from '../../../src/lib/project-schema'
@@ -43,8 +44,23 @@ const storyEditorRoute = createRoute({
     </main>
   ),
 })
+const studioLoginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/studio-login',
+  component: () => (
+    <main className="page-width cms-page">
+      <StudioAuthLayout>
+        <button type="button">Continue with GitHub</button>
+      </StudioAuthLayout>
+    </main>
+  ),
+})
 const router = createRouter({
-  routeTree: rootRoute.addChildren([indexRoute, storyEditorRoute]),
+  routeTree: rootRoute.addChildren([
+    indexRoute,
+    storyEditorRoute,
+    studioLoginRoute,
+  ]),
 })
 createRoot(document.getElementById('root')!).render(
   <RouterProvider router={router} />,

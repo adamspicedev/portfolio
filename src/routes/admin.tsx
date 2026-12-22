@@ -16,6 +16,7 @@ import { getAdminDashboard, archiveCmsStory } from '../lib/cms.functions'
 import { ProjectDashboard } from '../components/project-dashboard'
 import type { CmsProject } from '../lib/project-schema'
 import { CmsEditor } from '../components/cms-editor'
+import { StudioAuthLayout } from '../components/studio-auth-layout'
 import type { CmsStory } from '../lib/cms-schema'
 import { publicationDate } from '../lib/story-schema'
 
@@ -64,15 +65,43 @@ function AdminPage() {
           {data.status !== 'signed-out' && <UserButton />}
         </div>
         {data.status === 'signed-out' ? (
-          <div className="cms-auth">
-            <h1 className="section-title">Back to the keyboard.</h1>
-            <p className="my-6 text-muted">
-              Sign in to manage stories and projects.
-            </p>
-            <div className="cms-auth-widget">
-              <SignIn routing="hash" forceRedirectUrl="/admin" />
-            </div>
-          </div>
+          <StudioAuthLayout>
+            <SignIn
+              routing="hash"
+              forceRedirectUrl="/admin"
+              appearance={{
+                variables: {
+                  colorPrimary: '#153d34',
+                  colorPrimaryForeground: '#f7f7f2',
+                  colorBackground: '#fcfcf8',
+                  colorForeground: '#172a25',
+                  colorMuted: '#eeefe8',
+                  colorMutedForeground: '#485d54',
+                  colorInput: '#fcfcf8',
+                  colorInputForeground: '#172a25',
+                  colorBorder: '#63766b',
+                  colorRing: '#157650',
+                  fontFamily: "'Space Grotesk', system-ui, sans-serif",
+                  borderRadius: '0.25rem',
+                },
+                elements: {
+                  rootBox: { width: '100%', minWidth: 0 },
+                  cardBox: {
+                    width: '100%',
+                    maxWidth: '100%',
+                    boxShadow: 'none',
+                  },
+                  card: { width: '100%', maxWidth: '100%', boxShadow: 'none' },
+                  footer: { background: '#eeefe8' },
+                  socialButtonsBlockButton: {
+                    minHeight: '44px',
+                    borderColor: '#63766b',
+                  },
+                  formButtonPrimary: { minHeight: '44px' },
+                },
+              }}
+            />
+          </StudioAuthLayout>
         ) : data.status === 'forbidden' ? (
           <div className="cms-notice">
             <h1 className="cms-heading">This desk is invite only.</h1>
