@@ -69,3 +69,31 @@ test('story editor previews the published cover and preserves a replacement cove
   await expect(previewImage).toHaveAttribute('src', replacement)
   await expect(cover).toHaveValue(replacement)
 })
+
+test('studio login introduction uses the portfolio palette and fits desktop and phones', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('http://127.0.0.1:4177/studio-login')
+  const introduction = page.locator('.cms-auth-intro')
+  const widget = page.locator('.cms-auth-widget')
+  await expect(introduction).toHaveCSS('background-color', 'rgb(21, 61, 52)')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
+    'font-family',
+    /Space Grotesk/,
+  )
+  await expect(
+    widget.getByRole('button', { name: 'Continue with GitHub' }),
+  ).toBeVisible()
+  let intro = (await introduction.boundingBox())!
+  let form = (await widget.boundingBox())!
+  expect(form.x).toBeGreaterThan(intro.x + intro.width - 1)
+  await page.setViewportSize({ width: 320, height: 820 })
+  intro = (await introduction.boundingBox())!
+  form = (await widget.boundingBox())!
+  expect(form.y).toBeGreaterThanOrEqual(intro.y + intro.height - 1)
+  expect(form.x + form.width).toBeLessThanOrEqual(320)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  )
+})

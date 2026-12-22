@@ -527,3 +527,76 @@ textarea::placeholder {
   font-size: 0.8125rem;
   letter-spacing: normal;
 }
+
+/* The publishing desk uses the same exhibition palette as the portfolio. */
+.cms-page .cms-auth {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0;
+  padding: 0;
+  margin-block: var(--space-xl);
+  max-width: 68rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-raised);
+}
+.cms-auth-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  background: var(--color-ink-2);
+  color: var(--color-paper);
+}
+.cms-auth-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+.cms-auth-intro .section-title {
+  color: inherit;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  max-width: 12ch;
+  line-height: 1.02;
+}
+.cms-auth-description {
+  margin-top: var(--space-lg);
+  max-width: 33ch;
+  color: var(--exhibit-muted);
+  line-height: 1.55;
+}
+.cms-auth-mark {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xl);
+}
+.cms-auth-mark span {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+}
+.cms-auth-mark span:first-child {
+  background: var(--color-accent);
+}
+.cms-page .cms-auth-widget {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(var(--space-md), 3vw, var(--space-xl));
+}
+@media (max-width: 48rem) {
+  .cms-page .cms-auth {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: var(--space-lg);
+  }
+  .cms-auth-mark {
+    margin-top: var(--space-lg);
+  }
+}
