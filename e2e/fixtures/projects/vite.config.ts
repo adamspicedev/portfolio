@@ -4,6 +4,7 @@ import { redact } from '@tanstack/redact/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 export default defineConfig({
+  cacheDir: '../../../node_modules/.vite-e2e-projects',
   publicDir: '../../../public',
   plugins: [tailwindcss(), react(), redact()],
   resolve: {

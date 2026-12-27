@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { redact } from '@tanstack/redact/vite'
 import { resolve } from 'node:path'
 export default defineConfig({
+  cacheDir: '../../../node_modules/.vite-e2e-contact',
   publicDir: '../../../public',
   plugins: [react(), redact()],
   define: {
