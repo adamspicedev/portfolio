@@ -143,6 +143,7 @@ export function sitemapXml(
   const entries = [
     { path: '/' },
     { path: '/blog' },
+    { path: '/margin' },
     ...projects.map((project) => ({
       path: `/projects/${project.id}`,
       updatedAt: project.updatedAt,
